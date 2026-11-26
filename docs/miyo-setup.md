@@ -6,7 +6,7 @@ This guide connects the Obsidian vault on your computer to Miyo and walks you th
 
 ## Before you start
 
-Use desktop Obsidian with Copilot 4.0.8 or newer. Download Miyo for your operating system from [miyo.md](https://www.miyo.md/) and open it. Use Miyo 0.2.27 or newer if you also want live suggestions while typing in Agent Chat.
+Use desktop Obsidian with Copilot 4.0.8 or newer. Download Miyo for your operating system from [miyo.md](https://www.miyo.md/) and open it. Use Miyo 0.2.27 or newer if you also want live suggestions while typing in Copilot Chat.
 
 Miyo's desktop app and local-agent connection are free. You do not need Relay for this setup. Your chat model or subscription is a separate choice.
 
@@ -67,9 +67,9 @@ Miyo controls which files it indexes. If you used Copilot's older search exclusi
 
 In this example, the vault has finished scanning and is marked **Watching**.
 
-## 4. Enable semantic search for agents
+## 4. Check semantic search for agents
 
-Return to **Settings → Copilot → Miyo** and turn on **Semantic search for agents**.
+Return to **Settings → Copilot → Miyo** and check that **Semantic search for agents** is on.
 
 This gives your Copilot agents access to Miyo search. Keep **Search scope** on **Current vault** if you only want results from the vault you are using.
 
@@ -77,11 +77,11 @@ This switch is desktop-only. A phone or tablet connects to a Miyo on your comput
 
 ![Semantic search switch and Current vault search scope highlighted in Copilot settings](https://pub-d0d5db63b5e446cc848d32b65229d622.r2.dev/copilot/2026-09/miyo-semantic-search-highlight-af74bfad26c5.png)
 
-Turn on the highlighted **Semantic search for agents** switch. Keep **Search scope** set to **Current vault**.
+Check that the highlighted **Semantic search for agents** switch is on. Keep **Search scope** set to **Current vault**.
 
 ## 5. Try a question
 
-Open Agent Chat and ask about an idea you know you have written about. Describe it as you remember it, without copying a note title.
+Open Copilot Chat and ask about an idea you know you have written about. Describe it as you remember it, without copying a note title.
 
 For example, if you have meeting notes, try:
 

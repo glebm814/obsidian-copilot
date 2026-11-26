@@ -11,11 +11,9 @@ import {
 } from "./review-obsidian-package.mjs";
 
 const repositoryRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const reviewSourceRoots = ["src", "dev/gallery"];
+const reviewSourceRoots = ["apps/obsidian/src", "packages", "dev/gallery"];
 const reviewSourceExtensions = new Set([".cjs", ".js", ".jsx", ".mjs", ".ts", ".tsx"]);
 
-// Negative examples must not be real source files because the authenticated
-// community reviewer scans them without the repository's local ignore rules.
 const invalidSourceFixture = `import "node:fs";
 export { promisify } from "node:util";
 const path = require("path");
@@ -52,21 +50,9 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-/**
- * Prove the review config keeps an untyped target out of type-aware rule scope.
- *
- * ESLint aborts the entire run when a rule cannot load, so a type-aware rule
- * that reaches a file carrying no type information silences the whole gate
- * rather than failing it. Force such a rule on ahead of the repository's own
- * config blocks and confirm those blocks still switch it off.
- *
- * @param {string} filePath - Repository-relative untyped review target.
- */
 async function expectOutsideTypeAwareScope(filePath) {
   const eslint = new ESLint({
     cwd: repositoryRoot,
-    // The forced rule must sit ahead of the repository's blocks, which rules
-    // out overrideConfig (applied last) and the config file (loaded first).
     overrideConfigFile: true,
     baseConfig: [{ rules: { "obsidianmd/no-plugin-as-component": "error" } }, ...reviewConfig],
   });
@@ -95,7 +81,6 @@ async function lintSourceFixture(code, filePath) {
     overrideConfig: {
       languageOptions: {
         parserOptions: {
-          // CI single-run programs otherwise replace lintText input with the anchor file on disk.
           disallowAutomaticSingleRunInference: true,
         },
       },
@@ -159,15 +144,23 @@ async function main() {
     await expectOutsideTypeAwareScope(target);
   }
 
-  const invalidSourceResult = await lintSourceFixture(invalidSourceFixture, "src/utils.ts");
-  assert(invalidSourceResult.errorCount > 0, "ESLint accepted its invalid source fixture");
-  expectEslintRules(invalidSourceResult, [
-    "obsidianmd/no-nodejs-modules",
-    "copilot/no-direct-node-imports",
-    "no-restricted-globals",
-    "eslint-comments/require-description",
-    "eslint-comments/no-restricted-disable",
-  ]);
+  const invalidSourceResult = await lintSourceFixture(
+    invalidSourceFixture,
+    "apps/obsidian/src/utils.ts"
+  );
+  for (const result of [
+    invalidSourceResult,
+    await lintSourceFixture(invalidSourceFixture, "packages/core/src/index.ts"),
+  ]) {
+    assert(result.errorCount > 0, "ESLint accepted its invalid source fixture");
+    expectEslintRules(result, [
+      "obsidianmd/no-nodejs-modules",
+      "copilot/no-direct-node-imports",
+      "no-restricted-globals",
+      "eslint-comments/require-description",
+      "eslint-comments/no-restricted-disable",
+    ]);
+  }
   assert(
     ["node:fs", "node:util", "path", "node:os"].every((moduleName) =>
       invalidSourceResult.messages.some(
@@ -179,14 +172,61 @@ async function main() {
     ),
     "direct Node access guidance did not cover imports, re-exports, and require() calls"
   );
-  const validNodeBoundaryResult = await lintSourceFixture(validNodeBoundaryFixture, "src/utils.ts");
+  const validNodeBoundaryResult = await lintSourceFixture(
+    validNodeBoundaryFixture,
+    "apps/obsidian/src/utils.ts"
+  );
   assert(
     validNodeBoundaryResult.messages.every(
       (message) => message.ruleId !== "copilot/no-direct-node-imports"
     ),
     "browser polyfills or guarded/type-only Node access were rejected"
   );
-  // Browser storage bypasses Obsidian's vault scope, including when aliased or destructured.
+  const issuelessComments = [
+    "// Explains the next line\nexport const a = 1;",
+    "/** Documents a without an issue */\nexport const a = 1;",
+    "export const a = 1; // trailing note",
+    "// global cache warms lazily\nexport const a = 1;",
+    "// eslint rejects the obvious shape here\nexport const a = 1;",
+    "// See https://github.com/logancyang/obsidian-copilot/pull/1\nexport const a = 1;",
+    "// See https://github.com/logancyang/obsidian-copilot/issues/12oops\nexport const a = 1;",
+    "export const a = 1; // trailing note\nexport const b = 2; // https://github.com/o/r/issues/1",
+    "// Explains the next line\nexport const a = 1; // https://github.com/o/r/issues/1",
+  ];
+  for (const code of issuelessComments) {
+    const result = await lintSourceFixture(code, "apps/obsidian/src/utils.ts");
+    assert(
+      result.messages.some((message) => message.ruleId === "copilot/issue-linked-comments"),
+      `issue-less comment was accepted: ${code}`
+    );
+  }
+  const allowedComments = [
+    "// Needed for https://github.com/logancyang/obsidian-copilot/issues/1\nexport const a = 1;",
+    "// A decision spanning lines\n// https://github.com/Brevilabs/obsidian-copilot-private/issues/1\nexport const a = 1;",
+    "// Tracked in https://github.com/logancyang/obsidian-copilot/issues/1.\nexport const a = 1;",
+    "// eslint-disable-next-line no-restricted-syntax -- fixture\nexport const a = 1;",
+    "// prettier-ignore\nexport const a = [1,2];",
+    "/* global activeWindow */\nexport const a = 1;",
+  ];
+  for (const code of allowedComments) {
+    const result = await lintSourceFixture(code, "apps/obsidian/src/utils.ts");
+    assert(
+      result.messages.every(
+        (message) => !["copilot/issue-linked-comments", "no-empty"].includes(message.ruleId)
+      ),
+      `issue-linked comment or tool directive was rejected: ${code}`
+    );
+  }
+  const emptyCatchResult = await lintSourceFixture(
+    "export function parse(text: string): unknown {\n  try {\n    return JSON.parse(text);\n  } catch {}\n  return undefined;\n}",
+    "apps/obsidian/src/utils.ts"
+  );
+  assert(
+    emptyCatchResult.messages.some(
+      (message) => message.ruleId === "no-empty" && message.severity === 2
+    ),
+    "Empty catch block was accepted"
+  );
   const browserStorageAccesses = [
     'localStorage.getItem("key")',
     'sessionStorage.setItem("key", "value")',
@@ -198,7 +238,7 @@ async function main() {
     'const { ["sessionStorage"]: storage } = globalThis; void storage',
   ];
   for (const access of browserStorageAccesses) {
-    const result = await lintSourceFixture(`${access};`, "src/utils.ts");
+    const result = await lintSourceFixture(`${access};`, "apps/obsidian/src/utils.ts");
     assert(
       result.messages.some(
         (message) =>
@@ -215,7 +255,7 @@ export function savePreference(app: App): unknown {
   app.saveLocalStorage("key", "value");
   return app.loadLocalStorage("key");
 }`,
-    "src/utils.ts"
+    "apps/obsidian/src/utils.ts"
   );
   assert(
     !vaultStorageResult.messages.some((message) =>
@@ -236,7 +276,7 @@ export function savePreference(app: App): unknown {
       resolve(repositoryRoot, "node_modules/stylelint/bin/stylelint.mjs"),
       "--stdin",
       "--stdin-filename",
-      "src/review-fixtures/invalid-review.css",
+      "apps/obsidian/src/review-fixtures/invalid-review.css",
       "--config",
       "stylelint.config.mjs",
       "--max-warnings",
@@ -251,7 +291,7 @@ export function savePreference(app: App): unknown {
       resolve(repositoryRoot, "node_modules/stylelint/bin/stylelint.mjs"),
       "--stdin",
       "--stdin-filename",
-      "src/review-fixtures/invalid-review.css",
+      "apps/obsidian/src/review-fixtures/invalid-review.css",
       "--config",
       "stylelint.config.mjs",
     ],
@@ -264,7 +304,7 @@ export function savePreference(app: App): unknown {
       resolve(repositoryRoot, "node_modules/stylelint/bin/stylelint.mjs"),
       "--stdin",
       "--stdin-filename",
-      "src/review-fixtures/invalid-review-error.css",
+      "apps/obsidian/src/review-fixtures/invalid-review-error.css",
       "--config",
       "stylelint.config.mjs",
     ],

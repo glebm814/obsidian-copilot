@@ -1,5 +1,476 @@
 # Release Notes
 
+# v4.1.0 - Copilot Teammates
+
+[![Demo video: Copilot Teammates: The First AI Team Built Into Obsidian](https://images.brevilabs.com/newsletters/copilot-plugin/copilot-teammates/teammates-video-play-7008237f.webp)](https://www.youtube.com/watch?v=Ri4YB0qR-Go)
+
+Have you ever brainstormed with an AI and found yourselves going in circles? Sometimes what you need is a second opinion from someone who thinks differently.
+
+Or maybe you keep personal and business notes in the same vault, and you want one AI for your family's schedule and another for your clients, each with its own memory.
+
+That's why we built Copilot Teammates. Each teammate has its own instructions and memory, and you can bring one into any conversation for a fresh pair of eyes. It's out today for Supporters, and for Black Friday, Supporter is 20% off before the price goes back up on December 6.
+
+## 🤝 Copilot Teammates
+
+![Four tiles from Copilot Chat. Create a teammate: Coco's New teammate draft card for Maya, a writing editor. It remembers what you teach it: Maya's chat, where a Maya remembered card saves that the meal-planning app is for busy parents. Chat with any teammate: the row of teammate faces from Copilot to Socrates. Get a second opinion: in Maya's chat, the user tells @Socrates they keep going in circles on a newsletter, and Socrates sends back three questions about what readers would care about](https://images.brevilabs.com/newsletters/copilot-releases/4.1.0/teammates-bento-f8c0cf1b.png)
+
+- **Create one from the chat.** Describe the teammate you need, and Copilot creates it for you.
+- **Stop repeating yourself.** A teammate remembers what you teach it. Its instructions and memory are notes in your vault, so they stay yours.
+- **Get a second opinion.** Bring in a teammate who thinks differently, right in the chat you're in.
+- **Keep personal and business apart.** Point each teammate at the notes it needs, so family plans never mix with client work.
+
+## ✨ Enhancements
+
+- Codex users can pick OpenAI's GPT-6.2 Sol and GPT-6.2 Astra, with effort from Low to Ultra. Turn them on in Codex's settings tab. ([#4488](https://github.com/logancyang/obsidian-copilot/pull/4488), @zeroliu)
+- Archive the chat you're reading from **More actions**. An archived chat says so at the top, with **Unarchive** one click away. ([#4506](https://github.com/logancyang/obsidian-copilot/pull/4506), @zeroliu)
+- Small edits no longer slip past you. Every change an agent makes gets a bar in the margin of its diff, so a one-letter edit is easy to spot. ([#4372](https://github.com/logancyang/obsidian-copilot/pull/4372), @zeroliu)
+- Drag a folder from the file explorer into the chat to point the agent at it. Folders you add with **Add context** now reach the agent too. ([#4367](https://github.com/logancyang/obsidian-copilot/pull/4367), @zeroliu)
+- A note you mention with `@` or `[[` shows once, in your message, instead of also as a badge above it. Those menus also stop suggesting Copilot's own files, such as saved chats and commands. ([#4375](https://github.com/logancyang/obsidian-copilot/pull/4375), [#4458](https://github.com/logancyang/obsidian-copilot/pull/4458), @zeroliu)
+- Text you select in a note stays highlighted while you type in the chat, so you can see what you attached. ([#4553](https://github.com/logancyang/obsidian-copilot/pull/4553), @zeroliu)
+- File cards in a chat show the file's name instead of its full path, so the name isn't cut off in a narrow pane. ([#4554](https://github.com/logancyang/obsidian-copilot/pull/4554), @zeroliu)
+- Answering several questions from an agent takes half the clicks. Picking an answer to a pick-one question moves straight to the next. ([#4524](https://github.com/logancyang/obsidian-copilot/pull/4524), @zeroliu)
+- Claude can publish claude.ai artifacts and upload to Claude Docs from Copilot, as it does in the terminal. It asks your permission first. ([#4421](https://github.com/logancyang/obsidian-copilot/pull/4421), @zeroliu)
+- Podwise joins **Browse connectors**, and custom connectors that use a browser login offer **Log in** instead of asking for an API key. ([#4366](https://github.com/logancyang/obsidian-copilot/pull/4366), [#4418](https://github.com/logancyang/obsidian-copilot/pull/4418), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- Approving a Claude plan goes back to the mode you were working in, or **Auto** if the chat started in **Plan**, instead of switching to **Safe**. ([#4444](https://github.com/logancyang/obsidian-copilot/pull/4444), @zeroliu)
+- After you send your first message from the start screen, the cursor stays in the message box so you can keep typing. ([#4595](https://github.com/logancyang/obsidian-copilot/pull/4595), @zeroliu)
+- Copilot offers to report a failed reply only when the Copilot team can fix it. Errors from your model provider, your agent's own tools or a connected service show alone. ([#4485](https://github.com/logancyang/obsidian-copilot/pull/4485), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+- Agent Chat is now called **Copilot Chat** in its tab, the ribbon and the command palette. Your hotkeys keep working.
+- `@claude`, `@codex` and `@opencode`, which sent one message to several agents at once, are removed. To get another view on your work, `@` a teammate.
+- If Copilot installed Codex for you, it updates to 2.7.0 the next time the plugin loads. ([#4488](https://github.com/logancyang/obsidian-copilot/pull/4488), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.20 - Project Files tab, continue a chat from any reply, approved rules
+
+[![Demo video: Obsidian Copilot 4.0.20: Project Files, Branch Any Chat](https://images.brevilabs.com/newsletters/copilot-releases/4.0.20/github-thumbnail-97d4e013.png)](https://youtube.com/shorts/4EaHfVt2PpM)
+
+Projects get a big update. You can now see every file in a project, along with the notes, folders and tags you linked to it, right from the new **Files** tab.
+
+Agent Chat is easier to steer too. When a chat drifts, branch off from any earlier reply and carry on in a new chat, with a different agent if you like. Take back any "always allow" you gave an agent. And chats with days of history now reopen with about 96% less memory.
+
+## 🗂️ Projects
+
+A project now opens on a **Files** tab, so you can see what is in it without digging through your vault. The project folder shows as a tree, and whatever your agents write lands at the top of it, ready to open with a click or drag into a message.
+
+![The Files tab of a project home in Agent Chat, showing the Project folder tree with the research folder expanded, a Linked section with a folder, a note, the #launch tag with 5 notes, the property status: active with 4 notes and a web link, and Link context at the bottom](https://images.brevilabs.com/newsletters/copilot-releases/4.0.20/project-files-4330f033.png)
+
+Give a project more to work from by linking notes, folders, tags, properties and web links with **Link context**, or by dropping notes and folders on the tab. A linked tag or property always shows the notes it covers right now. Agents also read the project's description, so they start each chat knowing what the project is for. ([#4058](https://github.com/logancyang/obsidian-copilot/pull/4058), [#4061](https://github.com/logancyang/obsidian-copilot/pull/4061), [#4068](https://github.com/logancyang/obsidian-copilot/pull/4068), [#4076](https://github.com/logancyang/obsidian-copilot/pull/4076), [#4077](https://github.com/logancyang/obsidian-copilot/pull/4077), [#4321](https://github.com/logancyang/obsidian-copilot/pull/4321), [#4281](https://github.com/logancyang/obsidian-copilot/pull/4281), [#4054](https://github.com/logancyang/obsidian-copilot/pull/4054), [#4078](https://github.com/logancyang/obsidian-copilot/pull/4078), [#4294](https://github.com/logancyang/obsidian-copilot/pull/4294), [#4302](https://github.com/logancyang/obsidian-copilot/pull/4302), [#4322](https://github.com/logancyang/obsidian-copilot/pull/4322), [#4324](https://github.com/logancyang/obsidian-copilot/pull/4324), @zeroliu)
+
+## ✨ Enhancements
+
+- A chat that went off track no longer means starting over. Choose **Continue from here in a new chat** under any reply to branch off from that point, and switch the new chat to another agent from the model picker. ([#4313](https://github.com/logancyang/obsidian-copilot/pull/4313), [#4314](https://github.com/logancyang/obsidian-copilot/pull/4314), [#4342](https://github.com/logancyang/obsidian-copilot/pull/4342), @zeroliu)
+  ![A Claude reply in Agent Chat listing three tagline ideas, with the Continue from here in a new chat button hovered under it and its tooltip showing the label](https://images.brevilabs.com/newsletters/copilot-releases/4.0.20/continue-chat-ba95de12.png)
+- Changed your mind about an "always allow"? **Edit approved rules** on each agent's settings tab lists everything you let Claude Code, Codex or OpenCode do without asking. Remove any rule in one click. ([#4150](https://github.com/logancyang/obsidian-copilot/pull/4150), [#4155](https://github.com/logancyang/obsidian-copilot/pull/4155), [#4165](https://github.com/logancyang/obsidian-copilot/pull/4165), [#4166](https://github.com/logancyang/obsidian-copilot/pull/4166), @zeroliu)
+  ![The Approved rules page for Claude in Copilot settings, with a Back button, a search box, and five saved rules such as Bash(git status) and WebFetch(domain:docs.obsidian.md), each with the file it is saved in and a Remove button](https://images.brevilabs.com/newsletters/copilot-releases/4.0.20/approved-rules-09601a0c.png)
+- Clean up your chat list in seconds. Cmd-click (Ctrl-click on Windows) or Shift-click chats in **Recent chats** or the Copilot Navigator, then archive or delete them together. ([#4298](https://github.com/logancyang/obsidian-copilot/pull/4298), @zeroliu)
+  ![Recent chats on the Agent Chat start screen with three chats selected and outlined, and a right-click menu offering Archive 3 chats and Delete 3 chats](https://images.brevilabs.com/newsletters/copilot-releases/4.0.20/select-chats-7943aa68.png)
+- See and control what Claude remembers. **Auto memory** on Claude's settings tab turns Claude's memory on or off for the vault, and **Memory files** opens what it has saved. ([#4296](https://github.com/logancyang/obsidian-copilot/pull/4296), @zeroliu)
+  ![Claude's settings in Copilot with the Auto memory dropdown set to On and, below it, a Memory files row with an Open button](https://images.brevilabs.com/newsletters/copilot-releases/4.0.20/auto-memory-5aa0c54f.png)
+- Drag files from other apps straight into chat, such as a PDF from a WeChat conversation. ([#4267](https://github.com/logancyang/obsidian-copilot/pull/4267), @zeroliu)
+- Reopening a long Agent Chat got a huge performance boost. In our test a chat with days of history loaded with about 96% less memory: 40 MB, down from 1.1 GB. ([#4260](https://github.com/logancyang/obsidian-copilot/pull/4260), [#4264](https://github.com/logancyang/obsidian-copilot/pull/4264), @zeroliu)
+- Pick up a chat on another computer without losing the thread. Your messages keep the notes and web pages you attached, and the agent knows which files earlier replies read and changed, can open the images you sent, and gets about four times more of a long chat's history. ([#4309](https://github.com/logancyang/obsidian-copilot/pull/4309), [#4310](https://github.com/logancyang/obsidian-copilot/pull/4310), [#4311](https://github.com/logancyang/obsidian-copilot/pull/4311), [#4336](https://github.com/logancyang/obsidian-copilot/pull/4336), @zeroliu)
+- More connectors: Mercury joins **Browse connectors**, and Airtable now connects as expected. ([#4318](https://github.com/logancyang/obsidian-copilot/pull/4318), [#4319](https://github.com/logancyang/obsidian-copilot/pull/4319), [#4236](https://github.com/logancyang/obsidian-copilot/pull/4236), @zeroliu)
+- Agent edits are easier to review. When an agent rewrites a sentence, its diff tab shows the old sentence and then the new one as two clean pieces. ([#4323](https://github.com/logancyang/obsidian-copilot/pull/4323), @zeroliu)
+- Jump straight to a note an agent changed by clicking its name in the reply's list of changed files. ([#4325](https://github.com/logancyang/obsidian-copilot/pull/4325), @zeroliu)
+- OpenCode runs each connector and MCP tool as its own step, so you see and approve every call separately. ([#4234](https://github.com/logancyang/obsidian-copilot/pull/4234), @zeroliu)
+- Agent Chat's home keeps **Recent chats** and **Projects** while the Copilot Navigator is open. ([#4261](https://github.com/logancyang/obsidian-copilot/pull/4261), @zeroliu)
+- Agents on Windows waste fewer turns on PowerShell commands that fail. ([#4303](https://github.com/logancyang/obsidian-copilot/pull/4303), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- A chat you reopen keeps the model and effort it last ran on, and shows the images and notes you attached. ([#4285](https://github.com/logancyang/obsidian-copilot/pull/4285), [#4337](https://github.com/logancyang/obsidian-copilot/pull/4337), @zeroliu)
+- Agent chats ask you to **Reload** only when their settings changed. ([#4286](https://github.com/logancyang/obsidian-copilot/pull/4286), @zeroliu)
+- A saved chat appears once in chat history after its project folder is renamed. ([#4287](https://github.com/logancyang/obsidian-copilot/pull/4287), @zeroliu)
+- Models from the Perplexity provider reply in Quick Chat. ([#4266](https://github.com/logancyang/obsidian-copilot/pull/4266), @zeroliu)
+- In Agent Chat on OpenCode, Perplexity Sonar Pro replies finish and GitHub Copilot models can read PDFs. ([#4280](https://github.com/logancyang/obsidian-copilot/pull/4280), @zeroliu)
+- OpenCode installs more reliably on Windows while antivirus scans the download. ([#4271](https://github.com/logancyang/obsidian-copilot/pull/4271), @zeroliu)
+- Agents see the Copilot Plus web, YouTube and X skills only while your Plus membership is active. ([#4242](https://github.com/logancyang/obsidian-copilot/pull/4242), @zeroliu)
+- Copilot offers to report a failed reply only for problems the Copilot team can fix. A reply your model provider rejected shows its error alone. ([#4245](https://github.com/logancyang/obsidian-copilot/pull/4245), [#4275](https://github.com/logancyang/obsidian-copilot/pull/4275), @zeroliu)
+- Cleaned up **Advanced** settings by removing the **API key storage** row, which is no longer needed. ([#4187](https://github.com/logancyang/obsidian-copilot/pull/4187), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+- Projects no longer use file-type patterns or **Ignore files** exclusions. If a project relied on them, link the notes, folders, tags or properties you want with **Link context** on the **Files** tab, and use the Project instructions to keep the agent out of a folder. ([#4079](https://github.com/logancyang/obsidian-copilot/pull/4079), @zeroliu)
+- If Copilot installed OpenCode for you, it updates to 2.2.7 the next time the plugin loads. ([#4280](https://github.com/logancyang/obsidian-copilot/pull/4280), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.19 - Connectors preview
+
+[![Demo video: Obsidian Copilot 4.0.19: Connect Notion, Linear and More](https://images.brevilabs.com/newsletters/copilot-releases/4.0.19/connectors-hub-a3fb3a04.webp)](https://youtube.com/shorts/gDEfqUwzTm0)
+
+Connectors bring the work you do in other services into Copilot. Click **Connect** on a service such as Notion, Linear, Jira or Todoist. Claude Code, Codex and OpenCode can then read and update it from your chats. Copilot supports 36 services at launch. Connectors is a preview for Supporters on desktop.
+
+This release also lets you drop any file into Agent Chat. Replies are now easier to read as they stream in. The Copilot Navigator makes it easier to see which chat needs you.
+
+## ✨ Enhancements
+
+- Connect any of 36 services from **Settings → Copilot → Connectors → Browse connectors**, including Notion, Linear, Atlassian (Jira and Confluence), Todoist, Granola, Readwise, Airtable and Stripe. ([#4118](https://github.com/logancyang/obsidian-copilot/pull/4118), [#4119](https://github.com/logancyang/obsidian-copilot/pull/4119), [#4120](https://github.com/logancyang/obsidian-copilot/pull/4120), [#4121](https://github.com/logancyang/obsidian-copilot/pull/4121), [#4124](https://github.com/logancyang/obsidian-copilot/pull/4124), [#4125](https://github.com/logancyang/obsidian-copilot/pull/4125), [#4126](https://github.com/logancyang/obsidian-copilot/pull/4126), [#4129](https://github.com/logancyang/obsidian-copilot/pull/4129), [#4130](https://github.com/logancyang/obsidian-copilot/pull/4130), [#4173](https://github.com/logancyang/obsidian-copilot/pull/4173), @zeroliu)
+  ![Copilot settings with Linear connected and its 70 tools, Browse connectors listing services such as Airtable, Atlassian and Canva, and a Connect Notion card under an agent's reply in a chat](https://images.brevilabs.com/newsletters/copilot-releases/4.0.19/connectors-2a928041.png)
+- If you run a local MCP server or use a service that isn't in **Browse connectors**, click **Add custom connector** and paste its config to give every agent its tools. ([#4145](https://github.com/logancyang/obsidian-copilot/pull/4145), [#4146](https://github.com/logancyang/obsidian-copilot/pull/4146), [#4147](https://github.com/logancyang/obsidian-copilot/pull/4147), @zeroliu)
+- Replies are easier to read as they stream in, with each new word fading in smoothly. ([#4202](https://github.com/logancyang/obsidian-copilot/pull/4202), @zeroliu)
+  ![A Codex reply in Agent Chat streaming in word by word, with new words fading in](https://images.brevilabs.com/newsletters/copilot-releases/4.0.19/streaming-abaf82c2.gif)
+- The Copilot Navigator makes it easier to see which chat needs your attention. ([#4216](https://github.com/logancyang/obsidian-copilot/pull/4216), [#4223](https://github.com/logancyang/obsidian-copilot/pull/4223), @zeroliu)
+  ![Copilot Navigator with dimmed projects, a Claude chat waiting for permission, an OpenCode chat with a new result, and the current Codex chat, each row showing its agent's logo](https://images.brevilabs.com/newsletters/copilot-releases/4.0.19/navigator-32a11784.png)
+- Drop any file, such as a PDF or CSV, into Agent Chat for the agent to read. You can also pick one from **Add context → Files**. Files from outside the vault are copied to your attachment folder. ([#4084](https://github.com/logancyang/obsidian-copilot/pull/4084), @zeroliu)
+- Agents draw Mermaid diagrams more reliably. A chart in a reply appears once it is fully drawn. ([#4212](https://github.com/logancyang/obsidian-copilot/pull/4212), [#4210](https://github.com/logancyang/obsidian-copilot/pull/4210), @zeroliu)
+- Copilot settings tabs stay on one row in a narrow window, with the rest in a **…** menu. ([#4222](https://github.com/logancyang/obsidian-copilot/pull/4222), @zeroliu)
+- An agent's diff tab opens on its first change. ([#4106](https://github.com/logancyang/obsidian-copilot/pull/4106), @zeroliu)
+- Long Agent Chats scroll smoothly. ([#4092](https://github.com/logancyang/obsidian-copilot/pull/4092), @zeroliu)
+- Long commands wrap in the permission card. You can also select and copy its text. ([#4144](https://github.com/logancyang/obsidian-copilot/pull/4144), @zeroliu)
+- OpenCode uses the context window your custom provider's endpoint reports for each model. ([#4090](https://github.com/logancyang/obsidian-copilot/pull/4090), @zeroliu)
+- OpenCode steps that run your connectors and other MCP tools show each tool's name instead of only **Execute**. ([#4231](https://github.com/logancyang/obsidian-copilot/pull/4231), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- Copilot detects the commands and agents you installed more reliably. ([#4149](https://github.com/logancyang/obsidian-copilot/pull/4149), [#4158](https://github.com/logancyang/obsidian-copilot/pull/4158), @zeroliu)
+- Claude chats strictly follow the permission mode the **Mode** picker shows. ([#4157](https://github.com/logancyang/obsidian-copilot/pull/4157), @zeroliu)
+- **Stop** gives the chat back right away. ([#4159](https://github.com/logancyang/obsidian-copilot/pull/4159), @zeroliu)
+- Clicking **Reload** in a chat keeps that chat selected while its agent restarts, so your next message goes to it. ([#4172](https://github.com/logancyang/obsidian-copilot/pull/4172), @zeroliu)
+- Agent Chat on OpenCode uses the key you verified on the BYOK tab. It also sends images to vision models on custom providers such as DashScope. ([#4148](https://github.com/logancyang/obsidian-copilot/pull/4148), [#4152](https://github.com/logancyang/obsidian-copilot/pull/4152), @zeroliu)
+- Miyo search, Relevant Notes and document reading work when Miyo indexes your vault under a different name. ([#4085](https://github.com/logancyang/obsidian-copilot/pull/4085), @zeroliu)
+- Resumed Claude subagents show as finished when they end. ([#4154](https://github.com/logancyang/obsidian-copilot/pull/4154), @zeroliu)
+- Code in Copilot replies stays as written when Dataview is on. ([#4083](https://github.com/logancyang/obsidian-copilot/pull/4083), @zeroliu)
+- Saved chat notes keep replies that start with a chart, heading, list or table intact. ([#4211](https://github.com/logancyang/obsidian-copilot/pull/4211), @zeroliu)
+- A renamed chat shows its new title in **Recent chats** right away. ([#4088](https://github.com/logancyang/obsidian-copilot/pull/4088), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.18 - Copilot Navigator preview, selections from drawings, PDFs and diffs, revoke agent changes
+
+[![Demo video: Obsidian Copilot 4.0.18: Navigator, Selections, Revoke](https://images.brevilabs.com/newsletters/copilot-releases/4.0.18/navigator-lift-d8d13b92.webp)](https://youtube.com/shorts/K4c38ZDOMrI)
+
+Copilot Navigator makes it easier to manage many agent chats. Your project chats and regular chats sit together in one list in Obsidian's sidebar, so you can find any of them and switch to it from one place. Navigator is a preview for Supporters on desktop.
+
+This release also lets you show the agent exactly what you mean. Select shapes in an Excalidraw drawing, text in a PDF, or a change in an agent's diff, and Copilot attaches it to your next message. You can also revoke an agent's changes from its diff, one stretch at a time or the whole note at once.
+
+## ✨ Enhancements
+
+- Open **Copilot Navigator** from the sidebar icon beside the Agent Chat tabs or with the **Open Copilot Navigator** command. It replaces the tabs while it is open and stays fast with thousands of chats. ([#3936](https://github.com/logancyang/obsidian-copilot/pull/3936), [#3939](https://github.com/logancyang/obsidian-copilot/pull/3939), [#3941](https://github.com/logancyang/obsidian-copilot/pull/3941), [#3947](https://github.com/logancyang/obsidian-copilot/pull/3947), [#3970](https://github.com/logancyang/obsidian-copilot/pull/3970), [#4039](https://github.com/logancyang/obsidian-copilot/pull/4039), @zeroliu)
+  ![Copilot Navigator in the left sidebar with a pinned chat, three Projects, a running chat inside Grant proposal, and a chat waiting for permission under Recents](https://images.brevilabs.com/newsletters/copilot-releases/4.0.18/copilot-navigator-3e0f74a9.png)
+- Start chats and Projects, search chat titles, and pin, rename, archive or delete chats from the Navigator. Drag pinned chats and Projects to put them in your order. ([#3938](https://github.com/logancyang/obsidian-copilot/pull/3938), [#3940](https://github.com/logancyang/obsidian-copilot/pull/3940), [#3950](https://github.com/logancyang/obsidian-copilot/pull/3950), @zeroliu)
+- Chats saved on another device appear in the Navigator and **Recent chats**, and continue from their saved turns. ([#3974](https://github.com/logancyang/obsidian-copilot/pull/3974), @zeroliu)
+- Select shapes in an Excalidraw drawing, text in a PDF, or text in an agent's diff tab, and Copilot attaches it to your next message, so you can ask the agent to "make these red" or "why did you change this?". A diff selection tells the agent which words were removed and which were added. ([#3905](https://github.com/logancyang/obsidian-copilot/pull/3905), [#3976](https://github.com/logancyang/obsidian-copilot/pull/3976), [#4003](https://github.com/logancyang/obsidian-copilot/pull/4003), [#3908](https://github.com/logancyang/obsidian-copilot/pull/3908), @zeroliu)
+  ![Three selections, each attached to the chat as a Selection badge: two shapes in an Excalidraw drawing, a paragraph in a PDF, and a removed and an added line in an agent's diff](https://images.brevilabs.com/newsletters/copilot-releases/4.0.18/selection-context-f0b5b073.png)
+- **Revoke** a stretch of an agent's changes from its diff tab, or **Revoke all** to put the note back as it was before the turn, including a note the agent created or deleted. ([#4002](https://github.com/logancyang/obsidian-copilot/pull/4002), [#4004](https://github.com/logancyang/obsidian-copilot/pull/4004), @zeroliu)
+  ![Diff tab for Spring launch plan with Revoke on the hovered Goal change and Revoke all in the header](https://images.brevilabs.com/newsletters/copilot-releases/4.0.18/diff-revoke-e5301a82.png)
+- Archive Agent Mode chats and Projects you are done with, and bring them back from **View archived**. Nothing is deleted. ([#3932](https://github.com/logancyang/obsidian-copilot/pull/3932), [#3934](https://github.com/logancyang/obsidian-copilot/pull/3934), @zeroliu)
+  ![Archiving a Project from its row on the Agent Chat home screen, archiving a chat from its More actions menu, and the View archived window listing archived Projects and chats with an unarchive icon](https://images.brevilabs.com/newsletters/copilot-releases/4.0.18/archive-cf54ca09.png)
+- Claude asks before running Copilot tools that change something, such as creating an Excalidraw drawing or publishing an OpenArtifacts page, following the chat's mode. ([#3935](https://github.com/logancyang/obsidian-copilot/pull/3935), @zeroliu)
+- Claude Code, Codex and OpenCode can work with the running Obsidian app, such as your open tabs, backlinks and daily notes, when **Command line interface** is on in Obsidian's **Settings → General**. ([#4041](https://github.com/logancyang/obsidian-copilot/pull/4041), @zeroliu)
+- The Agent Mode model picker marks models your own OpenCode config turns off as **Blocked by your OpenCode settings**. ([#4040](https://github.com/logancyang/obsidian-copilot/pull/4040), @zeroliu)
+- A Copilot link to a note that is already open switches to its tab instead of opening a second one. ([#3907](https://github.com/logancyang/obsidian-copilot/pull/3907), @zeroliu)
+- **Open chat note** in a chat's **More actions** menu opens the note the chat is saved in. ([#3918](https://github.com/logancyang/obsidian-copilot/pull/3918), @zeroliu)
+- Middle-click an agent chat tab to close it. ([#3910](https://github.com/logancyang/obsidian-copilot/pull/3910), @zeroliu)
+- When a reply fails because of your provider account or connection, such as a used-up quota, a rate limit, a low balance or a refused connection, or because you are not signed in, Copilot shows the error without offering a report. Codex's usage-limit message now shows in full. ([#3945](https://github.com/logancyang/obsidian-copilot/pull/3945), [#3946](https://github.com/logancyang/obsidian-copilot/pull/3946), [#3972](https://github.com/logancyang/obsidian-copilot/pull/3972), [#4001](https://github.com/logancyang/obsidian-copilot/pull/4001), [#4029](https://github.com/logancyang/obsidian-copilot/pull/4029), [#4030](https://github.com/logancyang/obsidian-copilot/pull/4030), [#4038](https://github.com/logancyang/obsidian-copilot/pull/4038), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- Quick Ask and Quick Command fit on phone screens, and you can move and resize them by touch. ([#3913](https://github.com/logancyang/obsidian-copilot/pull/3913), [#3914](https://github.com/logancyang/obsidian-copilot/pull/3914), @zeroliu)
+- Agents group icons with their shapes when they create an Excalidraw drawing. ([#3973](https://github.com/logancyang/obsidian-copilot/pull/3973), @zeroliu)
+- **New Copilot Quick Chat** from the command palette or a hotkey opens a new Quick Chat again when its tab is behind another sidebar tab. ([#4032](https://github.com/logancyang/obsidian-copilot/pull/4032), @zeroliu)
+- The active web tab you attach gives the agent the page you are looking at, including apps such as Outlook that change the page address without reloading. ([#4033](https://github.com/logancyang/obsidian-copilot/pull/4033), [#4042](https://github.com/logancyang/obsidian-copilot/pull/4042), @zeroliu)
+- **Open sign-in page** for Claude and Codex opens in your system browser, so Google sign-in works when Obsidian's Web Viewer opens external links. ([#4037](https://github.com/logancyang/obsidian-copilot/pull/4037), @zeroliu)
+- Codex and OpenCode keep Copilot's built-in skills after they update themselves when Obsidian starts, and agents no longer try to load a skill that is not installed. ([#4020](https://github.com/logancyang/obsidian-copilot/pull/4020), [#4031](https://github.com/logancyang/obsidian-copilot/pull/4031), @zeroliu)
+- Agent Chat on OpenCode works with AIHubMix, Cohere, and custom Anthropic or Google base URLs. ([#4034](https://github.com/logancyang/obsidian-copilot/pull/4034), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.17 - Excalidraw integration, Miyo search control
+
+[![Demo video: Obsidian Copilot 4.0.17: Excalidraw Drawings, Send Now, Miyo Limits](https://images.brevilabs.com/newsletters/copilot-releases/4.0.17/video-thumbnail-25ea4ac7.png)](https://youtube.com/shorts/ZYazABOaBMk)
+
+Copilot now understands, draws, and edits Excalidraw drawings. With the Excalidraw plugin enabled, agents in Copilot build cleaner diagrams, with labels and arrows that stay attached, using fewer tokens and less time than the same agent outside Copilot. In our test, Codex drew a diagram with 60% fewer tokens in 23% less time.
+
+This release also lets you send messages right away in Claude agents and adds Miyo settings for how much an agent's search returns.
+
+## ✨ Enhancements
+
+- Copilot agents can now create beautiful Excalidraw drawings, and read and edit the drawings you already have. A Copilot card in the chat shows each drawing they work on. ([#3889](https://github.com/logancyang/obsidian-copilot/pull/3889), [#3893](https://github.com/logancyang/obsidian-copilot/pull/3893), [#3896](https://github.com/logancyang/obsidian-copilot/pull/3896), [#3898](https://github.com/logancyang/obsidian-copilot/pull/3898), [#3900](https://github.com/logancyang/obsidian-copilot/pull/3900), @zeroliu)
+  ![Excalidraw flowchart of the six customer onboarding steps, color-coded by owner with a legend, drawn by an agent](https://images.brevilabs.com/newsletters/copilot-releases/4.0.17/excalidraw-drawing-08f8f5bf.png)
+  ![Agent Chat with the request to draw the onboarding steps and a Drew in Excalidraw card for Customer onboarding](https://images.brevilabs.com/newsletters/copilot-releases/4.0.17/excalidraw-card-b42ac789.png)
+- Interrupt Claude's current reply and send your queued messages right away with **Send now**. ([#3884](https://github.com/logancyang/obsidian-copilot/pull/3884), @zeroliu)
+  ![Two messages waiting under The agent reads these at its next step, with Send now on the right](https://images.brevilabs.com/newsletters/copilot-releases/4.0.17/send-now-queued-54aaa772.png)
+- Set **Maximum results** and **Search variants** in **Settings → Copilot → Miyo** to keep agent searches small, and ask an agent to search only a folder you name. ([#3832](https://github.com/logancyang/obsidian-copilot/pull/3832), [#3839](https://github.com/logancyang/obsidian-copilot/pull/3839), @zeroliu, @wenzhengjiang)
+  ![Miyo settings with Maximum results and Search variants sliders](https://images.brevilabs.com/newsletters/copilot-releases/4.0.17/miyo-search-limits-5a355dfc.png)
+- Relevant Notes shows each note's folder under its title. ([#3853](https://github.com/logancyang/obsidian-copilot/pull/3853), @zeroliu)
+  ![Relevant Notes listing two notes named Full Guide to Building MCP Servers, one in notes and one in sources](https://images.brevilabs.com/newsletters/copilot-releases/4.0.17/relevant-notes-folders-4f5f0ba4.png)
+- When an Agent Chat reply fails, the **Report this to the Copilot team?** card offers a report with the error filled in. ([#3852](https://github.com/logancyang/obsidian-copilot/pull/3852), [#3869](https://github.com/logancyang/obsidian-copilot/pull/3869), @zeroliu)
+- Your message no longer jumps to the top of the chat when you send it, so the reply you were reading stays in view. ([#3829](https://github.com/logancyang/obsidian-copilot/pull/3829), @zeroliu)
+- A Claude chat stays running until its background subagents finish. ([#3830](https://github.com/logancyang/obsidian-copilot/pull/3830), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- GPT-6 models on your OpenAI API key work in Quick Chat's Copilot Plus mode. ([#3843](https://github.com/logancyang/obsidian-copilot/pull/3843), @zeroliu)
+- Agents write math inside tables and `$$` display math that Obsidian renders, and keep backup copies out of your vault. ([#3870](https://github.com/logancyang/obsidian-copilot/pull/3870), @zeroliu)
+- Codex can now safely use the Obsidian CLI skill. ([#3878](https://github.com/logancyang/obsidian-copilot/pull/3878), @zeroliu)
+- The agent model picker no longer shows greyed-out Copilot Plus models when you already have a Copilot license. ([#3855](https://github.com/logancyang/obsidian-copilot/pull/3855), @zeroliu)
+- An OpenCode chat opened on another computer starts on your model and shows its full context window. ([#3875](https://github.com/logancyang/obsidian-copilot/pull/3875), @zeroliu)
+- Quick Chat's input in the mobile sidebar sits right above the keyboard on iPhone and iPad. ([#3892](https://github.com/logancyang/obsidian-copilot/pull/3892), @zeroliu)
+- Clicking a PDF page citation in a chat opens that page at its top. ([#3895](https://github.com/logancyang/obsidian-copilot/pull/3895), @Eric0610-2026)
+- Removed the deprecated built-in Copilot models that the plugin no longer uses. ([#3851](https://github.com/logancyang/obsidian-copilot/pull/3851), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+- The Excalidraw tools need the Excalidraw plugin 2.29 or newer. ([#3889](https://github.com/logancyang/obsidian-copilot/pull/3889), @zeroliu)
+- Copilot now installs OpenCode 2.0.32, so models you turn on from a custom provider, such as a local model, stay on after Obsidian restarts. Copilot-managed installs download it the next time Copilot loads. ([#3899](https://github.com/logancyang/obsidian-copilot/pull/3899), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.16 - Background tasks in Claude chats, compact, Miyo search and OpenArtifacts improvements
+
+[![Demo video: Obsidian Copilot 4.0.16: Background Tasks in Claude Chats](https://images.brevilabs.com/newsletters/copilot-releases/4.0.16/github-thumbnail-6a06171f.png)](https://youtube.com/shorts/4B04T53tiYk)
+
+In Agent Chat, Claude now runs subagents and long commands in the background and replies again when each one finishes. Messages you send while it works reach it at its next step, so you can change course without stopping it.
+
+This release also adds `/compact` command to Agent Chat, improves Miyo search experience and quality, and lets agents publish private OpenArtifacts pages and manage them for you.
+
+## ✨ Enhancements
+
+- Claude runs subagents and long commands in the background, so you can keep chatting while they work and stop any one of them on its own. ([#3767](https://github.com/logancyang/obsidian-copilot/pull/3767), [#3772](https://github.com/logancyang/obsidian-copilot/pull/3772), [#3774](https://github.com/logancyang/obsidian-copilot/pull/3774), @zeroliu)
+- Send Claude a message while it works to change course without stopping it. ([#3768](https://github.com/logancyang/obsidian-copilot/pull/3768), [#3770](https://github.com/logancyang/obsidian-copilot/pull/3770), @zeroliu)
+- Type `/compact` in Agent Chat to summarize a long chat so the agent can keep going. ([#3601](https://github.com/logancyang/obsidian-copilot/pull/3601), [#3606](https://github.com/logancyang/obsidian-copilot/pull/3606), [#3607](https://github.com/logancyang/obsidian-copilot/pull/3607), [#3608](https://github.com/logancyang/obsidian-copilot/pull/3608), @zeroliu)
+- Miyo search results are highlighted with a new card, and you can see which notes Miyo found. Agents also read long PDFs and EPUBs in full through Miyo. ([#3648](https://github.com/logancyang/obsidian-copilot/pull/3648), [#3784](https://github.com/logancyang/obsidian-copilot/pull/3784), [#3649](https://github.com/logancyang/obsidian-copilot/pull/3649), [#3726](https://github.com/logancyang/obsidian-copilot/pull/3726), @zeroliu)
+- With Copilot Plus, ask an agent to publish a note to OpenArtifacts as a private page, share it with people you name, or update it to address their comments. ([#3790](https://github.com/logancyang/obsidian-copilot/pull/3790), @logancyang)
+- Agents get Obsidian links, Bases, and Canvas files right more often. ([#3653](https://github.com/logancyang/obsidian-copilot/pull/3653), @zeroliu)
+- Agent edits are easier to review, because the diff looks like your note in reading view. ([#3815](https://github.com/logancyang/obsidian-copilot/pull/3815), [#3810](https://github.com/logancyang/obsidian-copilot/pull/3810), [#3651](https://github.com/logancyang/obsidian-copilot/pull/3651), @zeroliu)
+- Turn off **Auto-attach active note** in **Settings → Copilot → Basic** to start new chats without the open note. ([#3750](https://github.com/logancyang/obsidian-copilot/pull/3750), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- Saved agent chats pick up where they left off on another computer. ([#3654](https://github.com/logancyang/obsidian-copilot/pull/3654), @zeroliu)
+- Each agent chat's history saves to a single note, even after the agent restarts. ([#3743](https://github.com/logancyang/obsidian-copilot/pull/3743), @zeroliu)
+- The API keys Copilot stores in Obsidian's Keychain have stable, readable names that stay the same on every device that syncs Copilot's settings. ([#3627](https://github.com/logancyang/obsidian-copilot/pull/3627), @zeroliu)
+- Agents save new notes to an `outputs/` folder only in project chats. ([#3802](https://github.com/logancyang/obsidian-copilot/pull/3802), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+- If you sync Copilot's settings across devices, update Copilot on all of them. A device still on 4.0.15 can lose its saved API keys. ([#3627](https://github.com/logancyang/obsidian-copilot/pull/3627), @zeroliu)
+- Claude chats need Claude Code 2.1.281 or newer. Copilot no longer creates `CLAUDE.md` files, because Claude now reads `AGENTS.md` directly. ([#3740](https://github.com/logancyang/obsidian-copilot/pull/3740), @zeroliu)
+- Miyo search, Miyo document reading, and OpenArtifacts publishing are now built into Copilot, so they no longer appear as skills in **Settings → Copilot → Skills**. ([#3677](https://github.com/logancyang/obsidian-copilot/pull/3677), [#3726](https://github.com/logancyang/obsidian-copilot/pull/3726), [#3790](https://github.com/logancyang/obsidian-copilot/pull/3790), @zeroliu, @logancyang)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.15 - Review agent edits, pin and bookmark chats, and report issues from Agent Chat
+
+[![Demo video: Obsidian Copilot 4.0.15: Review Agent Edits, Pin and Bookmark Chats](https://images.brevilabs.com/newsletters/copilot-releases/4.0.15/IH6EvcazpgA-horizontal-fdf439fd.png)](https://youtube.com/shorts/IH6EvcazpgA?feature=share)
+
+See exactly what an agent changed in your vault. When Claude Code, Codex, or OpenCode edits notes in Agent Chat, the reply ends with a list of the changed files. Open one to read the note the way Obsidian renders it, so you can check the agent's work at a glance and spot an edit you didn't want before you move on.
+
+This release also lets you pin and bookmark chats, and the agent can offer a drafted report when something goes wrong.
+
+## ✨ Enhancements
+
+- When an agent edits your notes, its reply ends with a **Files changed** card that lists each file with the lines added and removed, and marks files the agent created or deleted. ([#3289](https://github.com/logancyang/obsidian-copilot/pull/3289), [#3596](https://github.com/logancyang/obsidian-copilot/pull/3596), @zeroliu)
+
+  ![Agent Chat reply ending with a Files changed (3) card that lists three edited notes with added and removed line counts](https://images.brevilabs.com/newsletters/copilot-releases/4.0.15/files-changed-card-48beb031.png)
+
+- Click a file to see the whole note with deletions struck through and additions highlighted. In long notes, the arrows in the header step through each change. ([#3289](https://github.com/logancyang/obsidian-copilot/pull/3289), [#3603](https://github.com/logancyang/obsidian-copilot/pull/3603), [#3604](https://github.com/logancyang/obsidian-copilot/pull/3604), @zeroliu)
+
+  ![Diff tab for a note with an added sentence highlighted in green, a removed bullet struck through in red, a new bullet in green, change marks along the left edge, and 1 of 6 arrows in the header](https://images.brevilabs.com/newsletters/copilot-releases/4.0.15/file-diff-tab-aec89ff7.png)
+
+- Open the new **⋯** menu on a chat in Recent Chats to pin it to the top, add it to Obsidian's bookmarks, and more. ([#3576](https://github.com/logancyang/obsidian-copilot/pull/3576), [#3579](https://github.com/logancyang/obsidian-copilot/pull/3579), [#3581](https://github.com/logancyang/obsidian-copilot/pull/3581), [#3592](https://github.com/logancyang/obsidian-copilot/pull/3592), @zeroliu)
+
+  ![Recent Chats with pinned chats above a divider and the More actions menu open, showing Unpin chat, Open source note, Rename, Copy chat link, Add to bookmarks, and Delete](https://images.brevilabs.com/newsletters/copilot-releases/4.0.15/recent-chats-menu-9ec476a9.png)
+
+  ![Obsidian's Bookmarks pane listing two Copilot chats, with the selected chat open in the Copilot Agent view beside it](https://images.brevilabs.com/newsletters/copilot-releases/4.0.15/chat-bookmarks-pane-6908d5f8.png)
+
+- When something goes wrong in Agent Chat, the agent can offer a drafted report for the Copilot team, which you review before you send it. ([#3566](https://github.com/logancyang/obsidian-copilot/pull/3566), [#3594](https://github.com/logancyang/obsidian-copilot/pull/3594), @zeroliu)
+
+  ![Report this to the Copilot team? card under an Agent Chat reply, with a summary, the quoted complaint, and Don't offer again, Dismiss, and Review & report buttons](https://images.brevilabs.com/newsletters/copilot-releases/4.0.15/feedback-card-1fd8e6f7.png)
+
+- **Report an Issue** can attach a screenshot of the whole Obsidian window. ([#3594](https://github.com/logancyang/obsidian-copilot/pull/3594), @zeroliu)
+- Choose **Report error** in a chat's **⋯** menu to open **Report an Issue** with that chat's details already filled in. ([#3616](https://github.com/logancyang/obsidian-copilot/pull/3616), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- Claude asks before it writes or edits a note in Safe mode. ([#3573](https://github.com/logancyang/obsidian-copilot/pull/3573), @zeroliu)
+- Agent Chat autosave keeps the properties you add to a chat note and the title you give it. ([#3589](https://github.com/logancyang/obsidian-copilot/pull/3589), @zeroliu)
+- Deleted Agent chats stay deleted after a reload. ([#3567](https://github.com/logancyang/obsidian-copilot/pull/3567), @logancyang)
+- A denied or failed edit shows **Didn't edit** on its card. ([#3574](https://github.com/logancyang/obsidian-copilot/pull/3574), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+- **Breaking:** Copilot Plus document parsing is retired. Miyo now reads your documents on your computer, and you can turn it on or off with **Miyo document processing** in **Settings → Copilot → Miyo**. ([#3578](https://github.com/logancyang/obsidian-copilot/pull/3578), [#3580](https://github.com/logancyang/obsidian-copilot/pull/3580), [#3582](https://github.com/logancyang/obsidian-copilot/pull/3582), @zeroliu)
+
+  ![Miyo settings with the Miyo document processing switch turned on and its description, Miyo parses PDF and EPUB files on your computer](https://images.brevilabs.com/newsletters/copilot-releases/4.0.15/miyo-document-processing-6431940e.png)
+
+- **Breaking:** The Copilot folder can no longer be a hidden folder such as `.copilot`. Obsidian doesn't index hidden folders, so supporting them made Copilot larger and less reliable. If yours is hidden, Copilot moves it to the same name without the dot. ([#3619](https://github.com/logancyang/obsidian-copilot/pull/3619), [#3620](https://github.com/logancyang/obsidian-copilot/pull/3620), @zeroliu)
+- Agent Chat projects no longer fetch your saved web and YouTube links ahead of time. The agent reads them when you ask about them. ([#3583](https://github.com/logancyang/obsidian-copilot/pull/3583), @zeroliu)
+- Copilot now installs Codex (codex-acp) 2.2.2, the version that works best for reviewing Codex edits. ([#3572](https://github.com/logancyang/obsidian-copilot/pull/3572), [#3275](https://github.com/logancyang/obsidian-copilot/pull/3275), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.14 - Web page context in Agent Chat, improved Miyo scope control, and stability improvements
+
+[![Demo video: Copilot 4.0.14: Web Pages, Miyo Folders, and Automations](https://images.brevilabs.com/newsletters/copilot-releases/4.0.14/demo-video-obsidian-copilot-4-0-14-49219052.png)](https://www.youtube.com/shorts/yVl0pULi36A)
+
+Bring the web page you are reading into Agent Chat. Open a YouTube video or an article in Obsidian's Web Viewer, and Agent Chat includes it as context.
+
+This release also gives you more control over which Miyo folders Copilot searches, a first look at Miyo Automations, and many stability improvements.
+
+## ✨ Enhancements
+
+- Agent Chat includes the page open in Web Viewer, and any text you highlight on it, as context. ([#3563](https://github.com/logancyang/obsidian-copilot/pull/3563), @zeroliu)
+
+  ![Agent Chat in the right sidebar with the open Wikipedia page attached as a Current chip](https://images.brevilabs.com/newsletters/copilot-releases/4.0.14/agent-chat-with-the-open-wikipedia-page-as-a-current-chip-2f3d191a.png)
+
+- Try Miyo Automations (alpha), new in Miyo 0.3.1: ask Claude Code, Codex, or OpenCode to do something on a repeat, such as adding yesterday's unfinished tasks to today's daily note, and Miyo runs it on schedule. Tell us what you think in Discord. ([Miyo 0.3.1](https://github.com/Brevilabs/miyo-releases/releases/tag/v0.3.1))
+
+  ![Miyo's Automations tab, marked Alpha, listing a task that runs through Claude Code on weekdays at 9:00 AM and saves to Daily](https://images.brevilabs.com/newsletters/copilot-releases/4.0.14/miyo-automations-tab-alpha-2b4549f7.png)
+
+- Choose other Miyo folders to search along with your vault, such as a research folder or your synced ChatGPT chats, under **Search scope** in **Settings → Copilot → Miyo**. ([#3525](https://github.com/logancyang/obsidian-copilot/pull/3525), [#3526](https://github.com/logancyang/obsidian-copilot/pull/3526), @wenzhengjiang)
+
+  ![Miyo Search scope set to Current vault with Research and ChatGPT ticked under Also search these Miyo folders](https://images.brevilabs.com/newsletters/copilot-releases/4.0.14/miyo-search-scope-with-research-and-chatgpt-ticked-670fb725.png)
+
+- Each provider in an agent's model settings shows how many of its models you turned on. ([#3505](https://github.com/logancyang/obsidian-copilot/pull/3505), @zeroliu)
+
+  ![OpenCode model settings with provider groups showing selected-model count badges](https://images.brevilabs.com/newsletters/copilot-releases/4.0.14/provider-groups-with-selected-model-counts-8f4ffd29.png)
+
+- The active note stays in Agent Chat's context until you remove it. ([#3564](https://github.com/logancyang/obsidian-copilot/pull/3564), @zeroliu)
+- Reopened Claude and OpenCode chats show the agent's tool calls and thinking as they appeared live. ([#3394](https://github.com/logancyang/obsidian-copilot/pull/3394), [#3512](https://github.com/logancyang/obsidian-copilot/pull/3512), [#3565](https://github.com/logancyang/obsidian-copilot/pull/3565), @zeroliu)
+- Mention PDFs with `[[` or `@` in any chat. ([#3550](https://github.com/logancyang/obsidian-copilot/pull/3550), @zeroliu)
+- Agent tool call rows are dimmer so the reply reads first. ([#3520](https://github.com/logancyang/obsidian-copilot/pull/3520), [#3544](https://github.com/logancyang/obsidian-copilot/pull/3544), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- Codex shows its questions as cards you can answer in Default and Auto modes. ([#3554](https://github.com/logancyang/obsidian-copilot/pull/3554), @zeroliu)
+- Copied chat links open their chat, including in vaults with a space in the name. ([#3530](https://github.com/logancyang/obsidian-copilot/pull/3530), [#3546](https://github.com/logancyang/obsidian-copilot/pull/3546), @zeroliu)
+- Wide tables in chat replies scroll inside their own box, so the rest of the chat stays in place. ([#3521](https://github.com/logancyang/obsidian-copilot/pull/3521), @zeroliu)
+- Typing stays responsive on mobile with a photo attached. ([#3561](https://github.com/logancyang/obsidian-copilot/pull/3561), @zeroliu)
+- OpenCode on Copilot Plus uses each model's full context window, such as 1M tokens for DeepSeek V4 Pro. ([#3516](https://github.com/logancyang/obsidian-copilot/pull/3516), @brevilabs-agent-bot[bot])
+- OpenCode no longer suggests saving your work outside your vault. ([#3556](https://github.com/logancyang/obsidian-copilot/pull/3556), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+- Searching other Miyo folders and Miyo Automations need Miyo 0.3.1 or newer. With an older Miyo, Copilot searches your vault only. ([#3525](https://github.com/logancyang/obsidian-copilot/pull/3525), [#3526](https://github.com/logancyang/obsidian-copilot/pull/3526), @wenzhengjiang)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.13 - Codex Safe mode and custom command default model
+
+[![Demo video: Obsidian Copilot 4.0.13: Codex asks before it edits](https://github.com/user-attachments/assets/adeab3df-bd00-4425-8dc2-bc39146669b8)](https://youtube.com/shorts/VNH0E_hcrMQ?feature=share)
+
+Codex now asks before it changes your vault in Safe mode. Approve or reject each edit from Agent Chat, the same way you do with Claude and OpenCode.
+
+Commands also get their own default model, and you can run a command again straight from its result window. This release installs OpenCode 2.0.22 and Codex 2.0.1.
+
+## ✨ Enhancements
+
+- Codex in Safe mode now asks before each edit to your vault. Approve the edit to apply it, or reject it to keep your notes unchanged. ([#3447](https://github.com/logancyang/obsidian-copilot/pull/3447), @zeroliu)
+- Codex chats can use GPT-6.1 Sol. Pick it from the model picker once Copilot installs Codex 2.0.1. ([#3447](https://github.com/logancyang/obsidian-copilot/pull/3447), @zeroliu)
+- Choose a default model for commands in **Settings → Copilot → Command**. Saved commands, Quick Command, and Quick Ask use it unless a command names its own model. ([#3443](https://github.com/logancyang/obsidian-copilot/pull/3443), @zeroliu)
+- Click **Run again** in a command's result window to rerun the same command, for example after switching to another model. ([#3443](https://github.com/logancyang/obsidian-copilot/pull/3443), @zeroliu)
+- Copy Chat Link also works on a chat you have not saved. Copilot saves the chat as a note, then copies a link that reopens it. ([#3392](https://github.com/logancyang/obsidian-copilot/pull/3392), @zeroliu)
+- Agents use their own web search, page fetch, and PDF reading by default. Turn the Copilot web search, web fetch, and read PDF skills on in **Settings → Agents → Skills → Built-in Skills**. ([#3500](https://github.com/logancyang/obsidian-copilot/pull/3500), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- OpenCode chats start on your default model and offer only the models you enabled for OpenCode. ([#3498](https://github.com/logancyang/obsidian-copilot/pull/3498), @zeroliu)
+- The model picker shows **Loading models…** while any agent chat starts. ([#3503](https://github.com/logancyang/obsidian-copilot/pull/3503), @zeroliu)
+- Open chats keep their model and effort when the agent restarts. ([#3323](https://github.com/logancyang/obsidian-copilot/pull/3323), @zeroliu)
+- The OpenCode model picker shows the provider and model names you set for a custom OpenAI-compatible endpoint. ([#3497](https://github.com/logancyang/obsidian-copilot/pull/3497), @zeroliu)
+- On Windows, web search, web fetch, YouTube transcript, and the other relay skills return non-English text correctly. ([#3488](https://github.com/logancyang/obsidian-copilot/pull/3488), @logancyang)
+- Quick Ask shows a single divider above its bottom row. ([#3489](https://github.com/logancyang/obsidian-copilot/pull/3489), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+- Copilot now installs OpenCode 2.0.22 and Codex (codex-acp) 2.0.1. Copilot-managed installs download the new versions the next time Copilot loads. Custom binaries need OpenCode 2.0.21 or newer and codex-acp 2.0.0 or newer; open the agent's **Configure** dialog to switch to the Copilot-managed version. ([#3498](https://github.com/logancyang/obsidian-copilot/pull/3498), [#3447](https://github.com/logancyang/obsidian-copilot/pull/3447), @zeroliu)
+- The Copilot web search, web fetch, and read PDF skills are off on existing installs too. In Self-Host Mode with OpenCode, turn on `copilot-web-search` to keep web search. ([#3500](https://github.com/logancyang/obsidian-copilot/pull/3500), @zeroliu)
+- Commands that inherited the chat model now use the command default model. If you have not set one, the command asks you to choose one in **Settings → Copilot → Command**. ([#3443](https://github.com/logancyang/obsidian-copilot/pull/3443), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
+# v4.0.12 - OpenCode 2 in your vault
+
+[![Demo video: OpenCode 2 in Your Vault: Obsidian Copilot 4.0.12](https://github.com/user-attachments/assets/76f592d9-74ce-43cc-85f9-a8312fe16fc9)](https://www.youtube.com/shorts/IjjXVFNFO0k)
+
+OpenCode, the agent runtime behind Copilot Plus and your own model providers, is getting a major update. It will allow Copilot to better control model context, permissions, and tool executions. More improvements to OpenCode will come soon.
+
+## ✨ Enhancements
+
+- Link back to a saved Quick Chat or Agent conversation from your notes. Click **Copy Chat Link** beside New Chat, then paste the link into a note to reopen the conversation. ([#3369](https://github.com/logancyang/obsidian-copilot/pull/3369), @zeroliu)
+
+  ![Copy Chat Link beside New Chat in the chat composer](https://github.com/user-attachments/assets/d8f285a5-6ee0-4338-8ff3-a458d5030d53)
+
+- Copilot agent is fine-tuned to work better with your frontier AI agent with our up-to-date system prompts. ([#3366](https://github.com/logancyang/obsidian-copilot/pull/3366), @zeroliu)
+- Copilot is now fully compatible with OpenCode 2. ([#3365](https://github.com/logancyang/obsidian-copilot/pull/3365), @zeroliu)
+- Use the new Copilot button in the note header to quickly access Agent Chat with the note attached. ([#3363](https://github.com/logancyang/obsidian-copilot/pull/3363), @zeroliu)
+
+  ![Copilot icon in the top-right corner of the note header](https://github.com/user-attachments/assets/6adba14e-c049-452b-9080-3b5486b5ad14)
+
+- Agent responses now auto-scroll. You can still scroll up to read at your own pace. ([#3358](https://github.com/logancyang/obsidian-copilot/pull/3358), @zeroliu)
+
+  ![Agent Chat automatically follows a streaming reply](https://github.com/user-attachments/assets/7d4f5626-71a7-452d-963f-ae1ff3dec6e4)
+
+- See what Codex installation is doing, with elapsed connection time, downloaded bytes, and named setup stages. ([#3361](https://github.com/logancyang/obsidian-copilot/pull/3361), @zeroliu)
+
+## 🛠️ Bug Fixes
+
+- Selected note text now reliably shows up as chat context. ([#3368](https://github.com/logancyang/obsidian-copilot/pull/3368), @zeroliu)
+
+## ⚠️ Compatibility Notes
+
+OpenCode users need version 2.0.3 or newer. OpenCode 1 and earlier 2.0.x versions no longer run; open OpenCode **Configure** and choose the Copilot-managed 2.0.3 version. Newer custom versions remain selectable, but affected releases can omit configured models when a chat starts. ([#3365](https://github.com/logancyang/obsidian-copilot/pull/3365), @zeroliu)
+
+## 🧰 Troubleshoot
+
+- If models are missing, navigate to Copilot settings -> Models tab and click "Refresh Built-in Models".
+- Please report any issue you see in the member channel!
+
+---
+
 # v4.0.11 - Plan together with Codex
 
 Work through an approach with Codex before it changes your notes. Plan mode now brings the plan back for your review, and Codex questions appear directly in Agent Chat so you can guide the next step.

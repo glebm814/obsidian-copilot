@@ -1,15 +1,4 @@
 #!/usr/bin/env node
-/**
- * Copy the built plugin (main.js, manifest.json, styles.css) into an Obsidian
- * vault's plugin folder. Run `npm run build` first.
- *
- * Usage:
- *   npm run deploy                      # default vault below
- *   npm run deploy -- <plugin-dir>      # explicit target
- *   OBSIDIAN_PLUGIN_DIR=<dir> npm run deploy
- *
- * After copying, reload the plugin in Obsidian (toggle it off/on or restart).
- */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

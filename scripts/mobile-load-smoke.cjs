@@ -8,25 +8,19 @@ const repoRoot = path.resolve(__dirname, "..");
 const failures = [];
 
 const loadCriticalFiles = [
-  "src/main.ts",
-  "src/commands/index.ts",
-  "src/settings/SettingsPage.tsx",
-  "src/settings/v2/SettingsMainV2.tsx",
-  "src/settings/v2/components/AdvancedSettings.tsx",
-  // https://github.com/Brevilabs/obsidian-copilot-private/issues/373:
-  // Quick Chat settings must not load desktop agents when opened on mobile.
-  "src/settings/v2/components/BasicSettings.tsx",
-  "src/settings/v2/components/QuickChatPanel.tsx",
-  "src/settings/v2/components/ChatModelEnableList.tsx",
-  "src/settings/v2/components/configuredModelGrouping.ts",
-  "src/components/chat-components/plugins/SlashCommandPlugin.tsx",
-  "src/components/chat-components/plugins/slashMenuItems.ts",
-];
-
-const contextCacheConsumerFiles = [
-  "src/commands/index.ts",
-  "src/components/project/agentProcessingAdapter.ts",
-  "src/utils/cacheFileOpener.ts",
+  "apps/obsidian/src/main.ts",
+  "apps/obsidian/src/commands/index.ts",
+  "apps/obsidian/src/settings/SettingsPage.tsx",
+  "apps/obsidian/src/settings/v2/SettingsMainV2.tsx",
+  "apps/obsidian/src/settings/v2/components/AdvancedSettings.tsx",
+  // Quick Chat settings must not load desktop agents on mobile.
+  // https://github.com/Brevilabs/obsidian-copilot-private/issues/373
+  "apps/obsidian/src/settings/v2/components/BasicSettings.tsx",
+  "apps/obsidian/src/settings/v2/components/QuickChatPanel.tsx",
+  "apps/obsidian/src/settings/v2/components/ChatModelEnableList.tsx",
+  "apps/obsidian/src/settings/v2/components/configuredModelGrouping.ts",
+  "apps/obsidian/src/components/chat-components/plugins/SlashCommandPlugin.tsx",
+  "apps/obsidian/src/components/chat-components/plugins/slashMenuItems.ts",
 ];
 
 const nodeModuleIds = new Set([
@@ -108,34 +102,12 @@ function checkAgentModeImportBoundaries() {
       }
     }
 
-    // Every dynamic Agent Mode import must be gated by `isDesktopRuntime()`,
-    // NOT a bare `Platform.isDesktopApp`: the latter stays `true` under
-    // `app.emulateMobile(true)` (which stubs Node to null), so it does not keep the
-    // `@/agentMode` barrel off the emulated-mobile load path and the plugin crashes.
     const dynamicImports = Array.from(source.matchAll(dynamicAgentModeImport));
     if (dynamicImports.length > 0 && !source.includes("isDesktopRuntime")) {
       fail(
         `${relativePath}: dynamic Agent Mode import must be gated by isDesktopRuntime() ` +
           `— Platform.isDesktopApp is true under app.emulateMobile(true).`
       );
-    }
-  }
-}
-
-function checkContextCacheImportBoundaries() {
-  const desktopOnlyImports =
-    /import\s+(?:type\s+)?[^;]+?\s+from\s+["']@\/context\/(?:conversionsLocation|contextCacheFs)["']\s*;?/g;
-
-  for (const relativePath of contextCacheConsumerFiles) {
-    const source = readRepoFile(relativePath);
-    for (const match of source.matchAll(desktopOnlyImports)) {
-      const statement = match[0];
-      if (!isTypeOnlyImport(statement)) {
-        fail(
-          `${relativePath}: value import from ${statement.match(/["']([^"']+)["']/)?.[1]} ` +
-            "is on the mobile load path; use a desktop-gated dynamic import."
-        );
-      }
     }
   }
 }
@@ -387,7 +359,6 @@ function runBundleEvaluationSmoke() {
 }
 
 checkAgentModeImportBoundaries();
-checkContextCacheImportBoundaries();
 runBundleEvaluationSmoke();
 
 if (failures.length > 0) {

@@ -1,11 +1,18 @@
-import "web-streams-polyfill/dist/polyfill.min.js";
 import { TextEncoder, TextDecoder } from "util";
+
+// Node's own Response bodies reject polyfilled stream classes, which the MCP SDK client pipes them through, so only jsdom suites get the polyfill.
+// https://github.com/Brevilabs/obsidian-copilot-private/issues/857
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- a static import can't be conditional
+if (typeof ReadableStream === "undefined") require("web-streams-polyfill/dist/polyfill.min.js");
+
+// Node-environment suites (real loopback HTTP and Web Crypto) run plugin code that schedules timers on `window`.
+// https://github.com/Brevilabs/obsidian-copilot-private/issues/23
+// eslint-disable-next-line obsidianmd/no-global-this -- jest's node environment has no window to use instead
+if (typeof window === "undefined") global.window = global;
 
 window.TextEncoder = TextEncoder;
 window.TextDecoder = TextDecoder;
 
-// jsdom does not implement media queries. Default to no user preference so
-// components exercise their ordinary rendering unless a test supplies one.
 if (typeof window.matchMedia !== "function") {
   Object.defineProperty(window, "matchMedia", {
     configurable: true,
@@ -25,8 +32,23 @@ if (typeof window.matchMedia !== "function") {
   });
 }
 
-// Polyfill Obsidian's Node.doc / Node.win augmentation so plugin code that
-// reads `element.doc` / `element.win` works under jsdom.
+// jsdom has no Web Animations API, which layout fades use so re-parented hosts do not restart them.
+// https://github.com/Brevilabs/obsidian-copilot-private/issues/883
+if (typeof Element !== "undefined" && typeof Element.prototype.animate !== "function") {
+  Element.prototype.animate = function () {
+    return { cancel() {}, finished: Promise.resolve() };
+  };
+}
+
+// jsdom rejects `:focus-visible` and tracks no input modality, so tests treat every focus as keyboard focus.
+// https://github.com/Brevilabs/obsidian-copilot-private/issues/802
+if (typeof Element !== "undefined") {
+  const nativeMatches = Element.prototype.matches;
+  Element.prototype.matches = function (selectors) {
+    return nativeMatches.call(this, selectors.replaceAll(":focus-visible", ":focus"));
+  };
+}
+
 if (typeof Node !== "undefined" && !Object.prototype.hasOwnProperty.call(Node.prototype, "doc")) {
   Object.defineProperty(Node.prototype, "doc", {
     get() {
@@ -44,9 +66,6 @@ if (typeof Node !== "undefined" && !Object.prototype.hasOwnProperty.call(Node.pr
   });
 }
 
-// Polyfill Obsidian's DOM creation helpers. Obsidian installs `createEl` and
-// friends on every window and on `Node.prototype`; jsdom has neither, so plugin
-// code that builds elements through them would throw under test.
 function applyDomElementInfo(el, info) {
   if (info.cls) {
     el.className = Array.isArray(info.cls) ? info.cls.join(" ") : info.cls;
@@ -81,8 +100,6 @@ if (typeof window.createEl !== "function") {
     const options = toDomElementInfo(info);
     const el = window.document.createElement(tag);
     applyDomElementInfo(el, options);
-    // Obsidian runs the callback before attaching, so callers can finish
-    // building the element without the parent seeing a half-built child.
     callback?.(el);
     if (options.parent) {
       if (options.prepend) {
@@ -113,9 +130,15 @@ if (typeof Node !== "undefined" && typeof Node.prototype.createEl !== "function"
   };
 }
 
-// Polyfill Obsidian's `HTMLElement.setCssProps` augmentation (sets one or more
-// CSS custom properties) so plugin code that calls it — e.g. the autosizing
-// `Textarea` — works under jsdom.
+if (
+  typeof HTMLElement !== "undefined" &&
+  typeof HTMLElement.prototype.onWindowMigrated !== "function"
+) {
+  HTMLElement.prototype.onWindowMigrated = function () {
+    return () => {};
+  };
+}
+
 if (typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.setCssProps !== "function") {
   HTMLElement.prototype.setCssProps = function (props) {
     for (const [name, value] of Object.entries(props)) {
@@ -124,8 +147,6 @@ if (typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.setCssPro
   };
 }
 
-// Polyfill the Obsidian `HTMLElement` augmentations that plugin code reaches for
-// when building chrome by hand, so those paths are exercisable under jsdom.
 if (typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.addClass !== "function") {
   HTMLElement.prototype.addClass = function (...classes) {
     this.classList.add(...classes);
@@ -137,11 +158,6 @@ if (typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.setText !
   };
 }
 
-// Obsidian exposes `activeDocument` / `activeWindow` globals pointing at the
-// focused popout's document/window. Under jsdom there's only one document, so
-// alias them onto `window` (the jsdom global object) — plugin code that portals
-// into `activeDocument.body` (e.g. the Radix tooltip) would otherwise throw
-// `activeDocument is not defined`.
 if (typeof window.activeDocument === "undefined") {
   window.activeDocument = window.document;
 }

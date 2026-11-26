@@ -4,25 +4,27 @@ Copilot V4 can get models from a Copilot plan, your own provider key or local
 endpoint, or an agent account you already use. These options are separate.
 Adding a key does not change the models supplied by Claude Code or Codex.
 
+Settings show where each source sends your requests. Hover the small icon next to a provider name: a lock for Copilot Plus ("Brevilabs servers (US)"), a desktop for a server on this computer or your local network, and a cloud for any other service. The Claude Code and Codex tabs in Agent settings show the same icon next to the agent name, for example "Amazon Bedrock" when your Claude Code settings turn on Bedrock.
+
 ## Choose a model source
 
-| Model source                        | Quick Chat | Agent Chat                                 |
+| Model source                        | Quick Chat | Copilot Chat                               |
 | ----------------------------------- | ---------- | ------------------------------------------ |
-| **Copilot-hosted models**           | Yes        | opencode                                   |
-| **Your API key or endpoint (BYOK)** | Yes        | opencode, when the provider is shown there |
-| **Models reported by opencode**     | No         | opencode                                   |
+| **Copilot-hosted models**           | Yes        | OpenCode                                   |
+| **Your API key or endpoint (BYOK)** | Yes        | OpenCode, when the provider is shown there |
+| **Models reported by OpenCode**     | No         | OpenCode                                   |
 | **Claude Code account**             | No         | Claude                                     |
 | **Codex account**                   | No         | Codex                                      |
 
-Models reported by opencode are routed to their backing provider. Free
-opencode Zen models show a warning because that provider may log or train on
+Models reported by OpenCode are routed to their backing provider. Free
+OpenCode Zen models show a warning because that provider may log or train on
 prompts; review its terms before sending sensitive content.
 
 ## Copilot-hosted models
 
 Lite, Plus, and included Supporter access can provide Copilot-hosted models.
 You do not need an API key from an AI provider. Enter your license under
-**Settings → Copilot → Basic → Copilot License**, then select **Apply**.
+**Settings → Copilot → Basic → Copilot license**, then select **Apply**.
 
 Without a license, Copilot models appear with a lock. Click a locked row or its
 lock icon in a model picker or model settings to open the
@@ -32,7 +34,7 @@ enable a model; a license is still required to use it.
 Licensed models can appear in both places:
 
 - **Basic → Agents → Quick Chat** for regular Copilot chat on desktop, or **Basic → Quick Chat models** on mobile.
-- **Basic → Agents → opencode** for Agent Chat.
+- **Basic → Agents → OpenCode** for Copilot Chat.
 
 They do not appear under Claude or Codex, because those agents use their own
 accounts and models. The available Copilot lineup changes over time, so use the
@@ -69,22 +71,22 @@ The provider list and model catalog are loaded in the app, so this guide does
 not keep a fixed provider or model count. If the endpoint cannot list its
 models, you can enter a model ID yourself.
 
-New chat models are enabled for Quick Chat and opencode by default. You can
+New chat models are enabled for Quick Chat and OpenCode by default. You can
 curate each list independently:
 
 - **Basic → Agents → Quick Chat** controls **Quick Chat models** and its
   **Default model**.
-- **Basic → Agents → opencode** controls the models opencode can use and its
+- **Basic → Agents → OpenCode** controls the models OpenCode can use and its
   **Default model**.
 
 For enabled, routable models, Copilot passes the saved key and any custom
-endpoint override to opencode when it starts. A model that opencode cannot route
-is left out of the opencode list, but may still work in Quick Chat.
+endpoint override to OpenCode when it starts. A model that OpenCode cannot route
+is left out of the OpenCode list, but may still work in Quick Chat.
 
 ### Local and Custom Endpoints
 
 Inside **BYOK → Add a provider**, choose **Ollama** or **LM Studio** from the
-**Self Host** group to use their local OpenAI-compatible servers. This does not
+**Self-host** group to use their local OpenAI-compatible servers. This does not
 require a Self-Host license. Their API key is optional, and Copilot fills in the
 usual local URL:
 
@@ -97,6 +99,11 @@ model ID. The API key is optional; add one when the endpoint requires
 authentication. Model discovery uses the endpoint's `/v1/models` response, but
 you can always enter an exact model ID before searching the discovered list.
 
+When the base URL is the endpoint of a provider in the **Add a provider** list,
+its models get that provider's details, such as image support. Edit and save the
+provider to refresh the details of models it already has. OpenCode sends images
+only to models known to support them.
+
 If **Test** succeeds but Quick Chat cannot send a message, edit the provider
 and turn on **Enable CORS**. Responses then appear after completion instead of
 streaming token by token. For LM Studio, you can enable CORS in LM Studio to
@@ -104,7 +111,7 @@ keep streaming instead.
 
 ## Claude Code and Codex accounts
 
-Claude and Codex are Agent Chat backends, not BYOK providers:
+Claude and Codex are agents, not BYOK providers:
 
 - **Claude** inherits authentication and models from the Claude Code CLI. Its
   usage follows your Claude Code account or CLI environment.
@@ -113,7 +120,7 @@ Claude and Codex are Agent Chat backends, not BYOK providers:
 
 Copilot discovers the models reported by each agent and lets you enable them
 under **Basic → Agents → Claude** or **Basic → Agents → Codex**. Those models
-stay inside their respective agents; they do not become Quick Chat or opencode
+stay inside their respective agents; they do not become Quick Chat or OpenCode
 models.
 
 An OpenAI API key is different from a ChatGPT subscription, just as an
@@ -127,13 +134,13 @@ Copilot stores provider API keys and the Copilot license key in this device's
 device-specific, so syncing a vault does not copy its credentials to another
 computer.
 
-To remove stored credentials, open **Settings → Copilot → Advanced → API Key
-Storage** and click **Delete All Keys**.
+To remove a provider's key, delete that provider in **Settings → Copilot →
+BYOK**.
 
 ## Related
 
 - [Getting Started](getting-started.md)
-- [Agent Chat](agent-mode-and-tools.md)
+- [Copilot Chat](agent-mode-and-tools.md)
 - [Models, Effort, and Permissions](models-and-parameters.md)
 - [Settings: BYOK](settings.md#byok)
 - [Copilot Plans, Privacy, and Self-Hosting](copilot-plus-and-self-host.md)
